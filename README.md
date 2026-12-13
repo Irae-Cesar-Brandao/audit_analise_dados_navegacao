@@ -1,6 +1,7 @@
 LWI DataScope - Análise Estatística de Dados de Navegação
 
-https://irae-cesar-brandao.github.io/audit_analise_dados_navegacao
+
+ https://irae-cesar-brandao.github.io/audit_analise_dados_navegacao/
 
 Limitações, caráter experimental e responsabilidade
 AVISO IMPORTANTE — FERRAMENTA EDUCATIVA E EXPERIMENTAL
