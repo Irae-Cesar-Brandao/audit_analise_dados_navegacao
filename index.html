@@ -19,16 +19,19 @@
 <!-- ESTILIZAÇÃO CSS -->
 <link rel="stylesheet" href="style.css">
 
-
 <!-- FRONT-END - BROWSER -->
 </head>
 <body>
 <header>
   <img src="logo_data_scope.jpg" class="logo">
-  <h1>AUDITORIA-ANÁLISE E ESTATÍSTICA DE DADOS DE NAVEGAÇÃO</h1>
-  <p>Painel experimental de coleta manual, análise estatística e organização de dados · LWI Informática</p>
-    <p>Desenvolvedor · Iraê César Brandão   -  Data desenvolvimento: 01-Dez-2026</p>
+
+  <h1 style="text-align: center;"  class="letra-3d">LWI DATASCOPE</h1> 
+  <h2 style="text-align: center;">ANÁLISE E ESTATÍSTICA DE DADOS DE NAVEGAÇÃO</h2>
+  <p style="text-align: center;"><b>Painel experimental de coleta manual, análise estatística e organização de dados de sites </b> </p>
+   <hr>
+  <p><i>Desenvolvedor · <b>Iraê César Brandão </b>· LWI Informática  ·  Data desenvolvimento: 01-Dez-2026</i></p>
 </header>
+
 <main>
 <nav class="no-print" aria-label="Menu principal">
 <button onclick="showTab('cadastro')">1. Auditoria</button>
@@ -135,10 +138,44 @@
 <details><summary>2. Como inserir os dados manualmente</summary><p>Acesse <b>Dados e categorias</b>. Para cada observação, informe a data, selecione a categoria, descreva o tipo de conteúdo e, se disponível, informe quantidade de itens e bytes medidos. Registros sem bytes medidos continuam válidos para contagem e classificação. Clique em <b>Adicionar registro</b>.</p></details>
 <details><summary>3. Como configurar as categorias</summary><p>As categorias iniciais reproduzem a classificação editorial da planilha de referência: negócios/mercado/inovação, notícias recompartilhadas, pessoais/viagens/lazer, notícias falsas, enquetes/pegadinhas, conteúdos sobre IA e outros/debates/não classificados. Você pode editar percentuais, adicionar categorias ou restaurar a base inicial. A soma dos percentuais deve ser interpretada: se não atingir 100%, haverá parcela não distribuída; se ultrapassar 100%, revise os valores.</p></details>
 <details><summary>4. Como entender os cálculos</summary><p><b>Estimativa por categoria:</b> volume total em bytes × percentual da categoria ÷ 100. <b>Bytes medidos:</b> soma dos valores digitados nos registros daquela categoria. São métricas diferentes. Não some nem compare como se tivessem a mesma origem. A quantidade de itens é somada apenas quando foi preenchida.</p><p>Conversões exibidas: 1 KB = 1.000 bytes; 1 MB = 1.000.000 bytes; 1 GB = 1.000.000.000 bytes; 1 GiB = 1.073.741.824 bytes.</p></details>
+
 <details><summary>5. Como exportar e importar</summary><p>Use <b>Exportar Excel</b> para gerar uma pasta de trabalho com identificação, registros, categorias e estatísticas. O relatório Word é gerado como arquivo .doc baseado em HTML, que pode ser aberto no Microsoft Word e salvo em .docx. Também é possível gerar TXT. O backup JSON preserva os dados para importação posterior. CSV pode ser importado como registros com cabeçalho: data,categoria,tipo,quantidade,bytes,observacoes.</p></details>
+
 <details><summary>6. Onde os dados ficam armazenados?</summary><p>Os dados são mantidos no armazenamento local (localStorage) do navegador utilizado. Eles não são enviados a um servidor por este arquivo. Limpar os dados do navegador, usar janela anônima ou trocar de dispositivo pode tornar os dados locais inacessíveis. Faça backups JSON regularmente.</p></details>
+
 <details><summary>7. Como limpar os dados</summary><p>Na aba <b>Dados e categorias</b>, o botão <b>Limpar todos os registros</b> remove apenas os registros de coleta. Na aba <b>Auditoria</b>, você pode editar ou substituir os dados de identificação. O botão abaixo limpa toda a auditoria local, incluindo identificação, categorias personalizadas e registros.</p><div class="actions no-print"><button class="danger" onclick="clearAll()">Limpar toda a auditoria local</button></div></details>
 </div>
+
+<!--COLETAR DADOS DO WINDOWS BAT E ETC -->
+<div class="card" id="coletor-windows">
+<h2>Coletor automático para Windows 10 e 11</h2>
+<p>Utilize o LWI DataScope Windows Collector para gerar um relatório técnico local do computador e um arquivo JSON que pode ser importado nesta aplicação.</p>
+<div class="notice"><b>Importante:</b> o coletor registra informações do Windows, processador, memória, discos e adaptadores de rede. Ele não coleta histórico de navegação, páginas visitadas, publicações de redes sociais ou volume de tráfego. Portanto, não preenche automaticamente as categorias editoriais nem o volume de navegação.</div>
+<div class="actions no-print">
+<a class="button" href="downloads/LWI_DataScope_Windows_Collector.bat" download>Baixar iniciador (.BAT)</a>
+<a class="button secondary" href="downloads/LWI_DataScope_Collector.ps1" download>Baixar script PowerShell (.PS1)</a>
+<a class="button secondary" href="downloads/LEIA-ME.txt" download>Baixar instruções (LEIA-ME)</a>
+</div>
+
+
+<details><summary>Como instalar e executar o coletor</summary>
+<ol>
+<li>Baixe o arquivo <b>"LWI_DataScope_Windows_Collector.bat"  </b>: assistente que solicita data e periodo.</li>
+<li>Baixe o arquivo <b>"LWI_DataScope_Collector.ps1" </b>: realiza a coleta tecnica e gera os arquivos.</li>
+<li>Mantenha o arquivo <code>LWI_DataScope_Windows_Collector.bat</code> e o arquivo <code>LWI_DataScope_Collector.ps1</code> juntos em uma mesma pasta.</li>
+<li>Execute o arquivo BAT clicando com a direita do mouse  e executando-o como Administrador (no meu que se abre) ou com dois cliques. Ele abrirá o assistente e solicitará a data da auditoria, o início e o fim do período e o responsável. Basta ir informado </li>
+<li>Ao concluir, abra a pasta <code>Relatorios_DataScope</code>, criada junto aos arquivos do coletor.</li>
+<li>O nome do arquivo será conforme exemplo a seguir:  Backup_LWI_DataScope_20261213_193706.json </li>
+<li>Volte a esta aplicação, acesse <b>Dados e categorias</b> e clique em <b>Importar backup / CSV</b>. Selecione o arquivo JSON gerado.</li>
+</ol>
+<p><b>Nota: </b> <i>O BAT inicia o PowerShell com uma política de execução temporária para esse processo. Não é necessário alterar permanentemente a política de execução do Windows. Se o computador tiver políticas corporativas que bloqueiem scripts, procure o administrador responsável.</i></p>
+</details>
+</div>
+<!--  FIM DO COLETOR -->
+
+
+
+
 <div class="card">
 <h2>Limitações, caráter experimental e responsabilidade</h2>
 <div class="notice"><b>AVISO IMPORTANTE — FERRAMENTA EDUCATIVA E EXPERIMENTAL</b><p>Este sistema foi elaborado em caráter experimental e exclusivamente educativo, para fins de organização, observação e análise de dados. Seus resultados servem como orientação inicial e norteador para futuras implementações, validações e melhorias, não constituindo laudo técnico, perícia, certificação ou diagnóstico definitivo.</p></div>

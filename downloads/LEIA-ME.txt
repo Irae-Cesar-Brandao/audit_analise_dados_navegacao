@@ -1,0 +1,31 @@
+LWI DataScope - Windows Collector
+
+ARQUIVOS
+- LWI_DataScope_Windows_Collector.bat: assistente que solicita data e periodo.
+- LWI_DataScope_Collector.ps1: realiza a coleta tecnica e gera os arquivos.
+
+COMO USAR
+1. Extraia os dois arquivos para a mesma pasta.
+2. Clique duas vezes em LWI_DataScope_Windows_Collector.bat.
+3. Informe a data da auditoria e o inicio/fim do periodo.
+4. Ao terminar, abra a pasta Relatorios_DataScope.
+5. No LWI DataScope, importe Backup_LWI_DataScope_....json pela funcao de backup JSON.
+
+O QUE COLETA
+- Edicao, versao, build e arquitetura do Windows.
+- Nome/modelo do computador, processador e memoria RAM.
+- Capacidade, espaco ocupado e livre das unidades fixas.
+- Nome, estado e velocidade dos adaptadores de rede.
+
+O QUE NAO COLETA
+- Historico de navegadores, sites visitados ou conteudo de redes sociais.
+- Mensagens, senhas, cookies, arquivos pessoais ou trafego de rede.
+- Classificacao automatica das categorias de navegacao do DataScope.
+
+IMPORTANTE
+O JSON e compativel com a estrutura de backup do LWI DataScope e cria um registro
+"Diagnostico do Windows". Os campos de volume de navegacao, arquivos e pastas
+permanecem vazios intencionalmente. Espaco em disco nao e volume de navegacao.
+
+Execute apenas em computador no qual voce tenha autorizacao. A coleta e local;
+os arquivos sao gravados na pasta Relatorios_DataScope e nao sao enviados a servidor.
