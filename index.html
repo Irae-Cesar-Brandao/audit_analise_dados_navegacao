@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auditoria de Navegação | LWI Informática</title>
+<meta name="generator" content="LWI Informática">
+<meta name="language" content="pt-BR">
+<meta name="rating" content="general">
+<!-- Open Graph -->
+<meta property="og:title" content="LWI DataScope - Análise Estatística de Dados de Navegação">
+<meta property="og:description" content="Ferramenta experimental e educativa para coleta, organização, análise estatística e geração de relatórios de dados de navegação.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="LWI DataScope">
+<!-- Identificação -->
+<meta name="copyright" content="Iraê César Brandão - LWI Informática">
+
+<!-- ESTILIZAÇÃO CSS -->
+<link rel="stylesheet" href="style.css">
+
+
+<!-- FRONT-END - BROWSER -->
+</head>
+<body>
+<header>
+  <img src="logo_data_scope.jpg" class="logo">
+  <h1>AUDITORIA-ANÁLISE E ESTATÍSTICA DE DADOS DE NAVEGAÇÃO</h1>
+  <p>Painel experimental de coleta manual, análise estatística e organização de dados · LWI Informática</p>
+    <p>Desenvolvedor · Iraê César Brandão   -  Data desenvolvimento: 01-Dez-2026</p>
+</header>
+<main>
+<nav class="no-print" aria-label="Menu principal">
+<button onclick="showTab('cadastro')">1. Auditoria</button>
+<button class="secondary" onclick="showTab('dados')">2. Dados e categorias</button>
+<button class="secondary" onclick="showTab('painel')">3. Estatísticas</button>
+<button class="secondary" onclick="showTab('ajuda')">4. Tutorial e limitações</button>
+</nav>
+
+<section id="cadastro" class="tab active">
+<div class="card">
+<h2>Identificação da auditoria</h2>
+<div class="grid">
+<div class="field wide"><label for="plataforma">Plataforma / site analisado</label><input id="plataforma" placeholder="Insira o  nome do site ou domínio pesquisado"></div>
+<div class="field wide"><label for="responsavel">Responsável pela coleta (opcional)</label><input id="responsavel" placeholder="Nome ou identificação do auditor"></div>
+<div class="field"><label for="dataAuditoria">Data da auditoria</label><input id="dataAuditoria" type="date"></div>
+<div class="field"><label for="periodo">Descrição do período</label><input id="periodo" placeholder="Ex.: sessão da manhã"></div>
+<div class="field"><label for="inicio">Data/hora inicial</label><input id="inicio" type="datetime-local"></div>
+<div class="field"><label for="fim">Data/hora final</label><input id="fim" type="datetime-local"></div>
+<div class="field"><label for="totalBytes">Volume total apurado (bytes)</label><input id="totalBytes" type="number" min="0" step="1" placeholder="Ex.: 8886186299"></div>
+<div class="field"><label for="qtdArquivos">Quantidade de arquivos (opcional)</label><input id="qtdArquivos" type="number" min="0" step="1"></div>
+<div class="field"><label for="qtdPastas">Quantidade de pastas (opcional)</label><input id="qtdPastas" type="number" min="0" step="1"></div>
+<div class="field full"><label for="metodo">Método / observações da coleta</label><textarea id="metodo" placeholder="Descreva como os dados foram obtidos, ferramentas utilizadas e critérios adotados."></textarea></div>
+</div>
+<div class="actions no-print"><button onclick="saveMeta()">Salvar identificação</button><button class="secondary" onclick="loadMeta()">Recarregar dados salvos</button></div>
+<p class="hint">Os dados são gravados neste navegador e neste dispositivo. O armazenamento local não é sincronizado automaticamente entre computadores ou navegadores.</p>
+</div>
+<div class="card">
+<h2>Resumo da auditoria atual</h2>
+<div class="kpis">
+<div class="kpi"><strong id="kTotal">0 B</strong><span>Volume informado</span></div>
+<div class="kpi"><strong id="kFiles">—</strong><span>Arquivos</span></div>
+<div class="kpi"><strong id="kFolders">—</strong><span>Pastas</span></div>
+<div class="kpi"><strong id="kRecords">0</strong><span>Registros classificados</span></div>
+</div>
+</div>
+</section>
+
+<section id="dados" class="tab">
+<div class="card">
+<h2>Inserir registro de coleta</h2>
+<div class="grid">
+<div class="field"><label for="rData">Data do registro</label><input id="rData" type="date"></div>
+<div class="field"><label for="rCategoria">Categoria editorial</label><select id="rCategoria"></select></div>
+<div class="field"><label for="rQtd">Quantidade de itens (opcional)</label><input id="rQtd" type="number" min="0" step="1" placeholder="Ex.: 25"></div>
+<div class="field"><label for="rBytes">Volume medido (bytes)</label><input id="rBytes" type="number" min="0" step="1" placeholder="Deixe vazio se não medido"></div>
+<div class="field wide"><label for="rTipo">Tipo de dado / conteúdo</label><input id="rTipo" placeholder="Ex.: publicações, imagens, vídeos, cache"></div>
+<div class="field full"><label for="rObs">Observações / origem da medição</label><textarea id="rObs" placeholder="Informe a origem, critério de classificação ou ressalva."></textarea></div>
+</div>
+<div class="actions no-print"><button onclick="addRecord()">Adicionar registro</button><button class="secondary" onclick="clearRecordForm()">Limpar formulário</button></div>
+<p class="hint">O volume medido é opcional. Quando não houver medição por categoria, o painel poderá apresentar uma estimativa proporcional baseada nos percentuais informados.</p>
+</div>
+
+<div class="card">
+<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><h2>Categorias e percentuais de referência</h2><small class="tag">Editáveis</small></div>
+<p class="hint">Os percentuais abaixo são uma base inicial inspirada na planilha enviada. Ajuste-os à sua triagem. A soma pode ser inferior a 100%; o sistema exibirá a diferença.</p>
+<div class="tablewrap"><table><thead><tr><th>Categoria</th><th class="num">Percentual (%)</th><th></th></tr></thead><tbody id="catBody"></tbody></table></div>
+<div class="grid" style="margin-top:12px">
+<div class="field wide"><label for="novaCategoria">Nova categoria</label><input id="novaCategoria" placeholder="Nome da categoria"></div>
+<div class="field"><label for="novoPct">Percentual (%)</label><input id="novoPct" type="number" min="0" max="100" step="0.01" placeholder="0"></div>
+</div>
+<div class="actions no-print"><button class="teal" onclick="addCategory()">Adicionar categoria</button><button class="secondary" onclick="resetCategories()">Restaurar categorias iniciais</button></div>
+</div>
+
+<div class="card">
+<h2>Registros lançados</h2>
+<div class="tablewrap"><table><thead><tr><th>Data</th><th>Categoria</th><th>Tipo</th><th class="num">Itens</th><th class="num">Bytes medidos</th><th>Observações</th><th class="no-print">Ação</th></tr></thead><tbody id="recordsBody"></tbody></table></div>
+<p id="emptyRecords" class="muted">Nenhum registro adicionado até o momento.</p>
+<div class="actions no-print"><button class="secondary" onclick="exportJSON()">Exportar backup (JSON)</button><button class="secondary" onclick="document.getElementById('importFile').click()">Importar backup / CSV</button><input id="importFile" type="file" accept=".json,.csv,application/json,text/csv" hidden onchange="importFile(this)"><button class="danger" onclick="clearRecords()">Limpar todos os registros</button></div>
+</div>
+</section>
+
+<section id="painel" class="tab">
+<div class="card">
+<h2>Painel estatístico</h2>
+<p class="hint">As estimativas são calculadas aplicando o percentual de cada categoria ao volume total informado. Se houver bytes medidos por registro, eles serão apresentados separadamente e não serão confundidos com a estimativa.</p>
+<div class="kpis">
+<div class="kpi"><strong id="pTotal">0 B</strong><span>Volume total informado</span></div>
+<div class="kpi"><strong id="pMeasured">0 B</strong><span>Soma dos bytes medidos nos registros</span></div>
+<div class="kpi"><strong id="pPct">0%</strong><span>Soma dos percentuais cadastrados</span></div>
+<div class="kpi"><strong id="pCount">0</strong><span>Itens registrados (quando informados)</span></div>
+</div>
+</div>
+<div class="card">
+<h2>Distribuição por categoria</h2>
+<div class="tablewrap"><table><thead><tr><th>Categoria</th><th class="num">Itens</th><th class="num">Bytes medidos</th><th class="num">Percentual</th><th class="num">Estimativa (bytes)</th></tr></thead><tbody id="statsBody"></tbody></table></div>
+<p id="pctWarning" class="hint"></p>
+</div>
+<div class="card">
+<h2>Gráficos</h2>
+<div class="charts"><div class="chartbox"><h3>Percentual por categoria</h3><canvas id="pieChart" width="600" height="320"></canvas></div><div class="chartbox"><h3>Volume estimado por categoria</h3><canvas id="barChart" width="600" height="320"></canvas></div></div>
+</div>
+<div class="card">
+<h2>Indicadores e interpretação</h2>
+<div id="interpretation" class="muted">Preencha a identificação, o volume total e as categorias para gerar os indicadores.</div>
+<div class="actions no-print"><button class="green" onclick="exportXLSX()">Exportar Excel (.xlsx)</button><button class="teal" onclick="exportWord()">Relatório Word (.doc)</button><button class="secondary" onclick="exportTXT()">Relatório textual (.txt)</button><button class="secondary" onclick="window.print()">Imprimir / salvar PDF</button></div>
+<p class="hint">A geração de Excel utiliza a biblioteca SheetJS carregada de CDN. Se estiver sem internet ou a biblioteca não carregar, o sistema oferece CSV compatível com Excel.</p>
+</div>
+</section>
+
+<section id="ajuda" class="tab">
+<div class="card">
+<h2>Tutorial de utilização</h2>
+<details open><summary>1. Como começar uma auditoria</summary><p>Abra a aba <b>Auditoria</b>, informe a plataforma analisada, a data, o período e as datas/horas inicial e final. No campo de volume total, informe o tamanho total efetivamente apurado em <b>bytes</b>. Arquivos e pastas são campos opcionais. Clique em <b>Salvar identificação</b>.</p></details>
+<details><summary>2. Como inserir os dados manualmente</summary><p>Acesse <b>Dados e categorias</b>. Para cada observação, informe a data, selecione a categoria, descreva o tipo de conteúdo e, se disponível, informe quantidade de itens e bytes medidos. Registros sem bytes medidos continuam válidos para contagem e classificação. Clique em <b>Adicionar registro</b>.</p></details>
+<details><summary>3. Como configurar as categorias</summary><p>As categorias iniciais reproduzem a classificação editorial da planilha de referência: negócios/mercado/inovação, notícias recompartilhadas, pessoais/viagens/lazer, notícias falsas, enquetes/pegadinhas, conteúdos sobre IA e outros/debates/não classificados. Você pode editar percentuais, adicionar categorias ou restaurar a base inicial. A soma dos percentuais deve ser interpretada: se não atingir 100%, haverá parcela não distribuída; se ultrapassar 100%, revise os valores.</p></details>
+<details><summary>4. Como entender os cálculos</summary><p><b>Estimativa por categoria:</b> volume total em bytes × percentual da categoria ÷ 100. <b>Bytes medidos:</b> soma dos valores digitados nos registros daquela categoria. São métricas diferentes. Não some nem compare como se tivessem a mesma origem. A quantidade de itens é somada apenas quando foi preenchida.</p><p>Conversões exibidas: 1 KB = 1.000 bytes; 1 MB = 1.000.000 bytes; 1 GB = 1.000.000.000 bytes; 1 GiB = 1.073.741.824 bytes.</p></details>
+<details><summary>5. Como exportar e importar</summary><p>Use <b>Exportar Excel</b> para gerar uma pasta de trabalho com identificação, registros, categorias e estatísticas. O relatório Word é gerado como arquivo .doc baseado em HTML, que pode ser aberto no Microsoft Word e salvo em .docx. Também é possível gerar TXT. O backup JSON preserva os dados para importação posterior. CSV pode ser importado como registros com cabeçalho: data,categoria,tipo,quantidade,bytes,observacoes.</p></details>
+<details><summary>6. Onde os dados ficam armazenados?</summary><p>Os dados são mantidos no armazenamento local (localStorage) do navegador utilizado. Eles não são enviados a um servidor por este arquivo. Limpar os dados do navegador, usar janela anônima ou trocar de dispositivo pode tornar os dados locais inacessíveis. Faça backups JSON regularmente.</p></details>
+<details><summary>7. Como limpar os dados</summary><p>Na aba <b>Dados e categorias</b>, o botão <b>Limpar todos os registros</b> remove apenas os registros de coleta. Na aba <b>Auditoria</b>, você pode editar ou substituir os dados de identificação. O botão abaixo limpa toda a auditoria local, incluindo identificação, categorias personalizadas e registros.</p><div class="actions no-print"><button class="danger" onclick="clearAll()">Limpar toda a auditoria local</button></div></details>
+</div>
+<div class="card">
+<h2>Limitações, caráter experimental e responsabilidade</h2>
+<div class="notice"><b>AVISO IMPORTANTE — FERRAMENTA EDUCATIVA E EXPERIMENTAL</b><p>Este sistema foi elaborado em caráter experimental e exclusivamente educativo, para fins de organização, observação e análise de dados. Seus resultados servem como orientação inicial e norteador para futuras implementações, validações e melhorias, não constituindo laudo técnico, perícia, certificação ou diagnóstico definitivo.</p></div>
+<p>A ferramenta depende dos dados inseridos manualmente e dos critérios de coleta e classificação adotados pelo usuário. Portanto, os resultados podem não espelhar integralmente a realidade da navegação, o tráfego efetivo da rede, o consumo de banda ou o armazenamento produzido pela plataforma. Uma análise conclusiva pode exigir investigação mais aprofundada, instrumentação técnica apropriada, validação independente, controle de variáveis, análise de protocolos, distinção entre cache, arquivos temporários, tráfego transferido e dados persistentes, além de amostragem representativa.</p>
+<p>Percentuais editoriais aplicados ao volume total geram <b>estimativas proporcionais</b>, não medições individualizadas do tamanho de cada publicação ou categoria. A classificação de conteúdo também envolve critérios interpretativos e pode conter subjetividade, erros ou divergências.</p>
+<p>O desenvolvedor não se responsabiliza pelo uso indevido da ferramenta, por interpretações, conclusões, decisões, manifestações, consequências ou sanções decorrentes de sua utilização. A responsabilidade pela origem, legalidade, qualidade e inserção dos dados, bem como pelas deduções e pelo uso dos resultados, é de cada usuário. O usuário deve respeitar a legislação aplicável, os termos das plataformas, a privacidade e os direitos de terceiros.</p>
+<p>Este projeto <b>não possui finalidade comercial</b>. É disponibilizado para orientação, estudo, análise de dados e aprendizado, podendo ser aperfeiçoado em versões futuras.</p>
+<p><b>Desenvolvedor:</b> Iraê César Brandão — LWI Informática.</p>
+  <img src="logo_data_scope.jpg" class="logo">
+</div>
+</section>
+<footer>
+ <p  style="text-align:center; font-size: 12px;"> © 2026  Desenvolvido por <b>Iraê César Brandão - LWI Informática</b> · Ferramenta experimental de finalidade educativa  (Page for academic purposes.) — <a href="license.html" style="color: blue;">Licença Acadêmica (AREUL)</a></p>
+</footer>
+</main>
+
+<!-- SCRIPTS JS EXTERNOS -->
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

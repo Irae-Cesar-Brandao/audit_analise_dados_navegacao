@@ -1,0 +1,43 @@
+/* CSS - AUDITORIA-ANÁLISE E ESTATÍSTICA DE DADOS DE NAVEGAÇÃO */
+/* Desenvolvedor · Iraê César Brandão   -  Data desenvolvimento: 01-Dez-2026 */
+
+
+:root{--bg:#eef6ff;--panel:#fff;--ink:#18324b;--muted:#60758a;--blue:#1769aa;--cyan:#18a6bd;--line:#d8e5f1;--soft:#e6f3ff;--danger:#b42318;--green:#16845b;--shadow:0 8px 24px #1c477018}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#eaf5ff,#f7fbff 55%,#e9f7fa);color:var(--ink);font:15px/1.5 "Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(110deg,#0e4778,#147eaa);color:white;padding:28px max(20px,calc((100% - 1200px)/2));box-shadow:var(--shadow)}
+header h1{margin:0;font-size:clamp(24px,4vw,34px)}header p{margin:6px 0 0;color:#d9efff}
+main{max-width:1200px;margin:24px auto;padding:0 18px 48px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+button,.button{border:0;border-radius:9px;padding:10px 14px;background:var(--blue);color:white;font-weight:600;cursor:pointer;font-size:14px}
+button:hover,.button:hover{filter:brightness(1.08)}button.secondary{background:#e3eef8;color:#17466d}button.teal{background:#13899a}button.danger{background:#b83b35}button.green{background:#16845b}
+.tab{display:none}.tab.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:20px;margin:0 0 18px;box-shadow:var(--shadow)}
+h2{font-size:20px;margin:0 0 14px}h3{font-size:16px;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:13px}
+.field{grid-column:span 4;min-width:0}.field.wide{grid-column:span 6}.field.full{grid-column:1/-1}
+label{display:block;font-weight:650;font-size:13px;margin-bottom:5px;color:#34536d}
+input,select,textarea{width:100%;padding:10px 11px;border:1px solid #c6d7e6;border-radius:8px;background:#fff;color:#17344c;font:inherit}
+textarea{min-height:78px;resize:vertical}
+.hint,.muted{color:var(--muted);font-size:13px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{background:var(--soft);padding:14px;border-radius:11px;border:1px solid #d2e8f8}.kpi strong{display:block;font-size:21px;overflow-wrap:anywhere}.kpi span{font-size:12px;color:#49677f}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:10px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#edf5fc;color:#294d6b}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tablewrap{overflow-x:auto}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:16px}.chartbox{border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}.chartbox canvas{width:100%;height:280px;display:block}
+.notice{border-left:4px solid #e0a12b;background:#fff8e8;padding:13px 15px;border-radius:7px;color:#604b22}
+footer{text-align:center;color:#63798c;font-size:12px;padding:12px}
+small.tag{background:#e8f4ff;padding:3px 7px;border-radius:20px;color:#1b5d8c}
+details{border:1px solid var(--line);border-radius:11px;padding:13px 16px;margin:10px 0;background:#fbfdff}summary{font-weight:700;cursor:pointer;color:#17527f}
+@media(max-width:760px){.field,.field.wide{grid-column:span 6}.kpis{grid-template-columns:repeat(2,1fr)}.charts{grid-template-columns:1fr}}
+@media(max-width:480px){.field,.field.wide{grid-column:1/-1}.card{padding:15px}.kpi strong{font-size:17px}}
+@media print{body{background:white}header{background:#1769aa!important;print-color-adjust:exact}.no-print,nav{display:none!important}.card{box-shadow:none;break-inside:avoid}.tab{display:block!important}}
+
+
+.logo {
+  display: block;         /* Necessário para o margin auto funcionar */
+  margin: 0 auto;         /* Centraliza horizontalmente */
+  width: 220px;           /* Define a largura (ajuste conforme necessário) */
+  height: 150px;          /* Define a altura (use o mesmo valor da largura para um círculo perfeito) */
+  object-fit: cover;      /* Evita que a imagem fique esticada ou distorcida */
+  border-radius: 20px;    /* Arredonda as beiras (use 50% para deixar totalmente redonda) */
+}
